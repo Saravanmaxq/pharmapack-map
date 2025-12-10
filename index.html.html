@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Specialty Pharmacies Using PharmaPack</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Header Styling */
+    #header {
+      text-align: center;
+      padding: 16px;
+      font-size: 24px;
+      font-weight: bold;
+      background: #f7f7f7;
+      border-bottom: 1px solid #ccc;
+    }
+
+    /* Map container must fill remaining space */
+    #map {
+      width: 100%;
+      height: calc(100% - 60px); /* subtract header height */
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header Section -->
+  <div id="header">
+    Specialty Pharmacies Using PharmaPack
+  </div>
+
+  <!-- Map Section -->
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    var map = L.map('map').setView([38.5, -96], 4);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var cities = [
+      { name: "Westminster, CA", coords: [33.7592, -118.0067] },
+      { name: "Glendale, AZ", coords: [33.5483, -112.1917] },
+      { name: "Charlotte, NC", coords: [35.2271, -80.8431] },
+      { name: "Denver, CO", coords: [39.7392, -104.9903] },
+      { name: "Greenville, NC", coords: [35.6127, -77.3664] },
+      { name: "Wheaton, MD", coords: [39.0398, -77.0553] },
+      { name: "Atlanta, GA", coords: [33.7490, -84.3880] },
+      { name: "Louisville, KY", coords: [38.2527, -85.7585] },
+      { name: "Downey, CA", coords: [33.9401, -118.1330] },
+      { name: "Whittier, CA", coords: [33.9790, -118.0320] },
+      { name: "Frederick, MD", coords: [39.4143, -77.4105] },
+      { name: "Kansas City, MO", coords: [39.0997, -94.5786] },
+      { name: "New Albany, IN", coords: [38.2856, -85.8241] },
+      { name: "Lexington, KY", coords: [38.0406, -84.5037] },
+      { name: "Covington, LA", coords: [30.4755, -90.1009] },
+      { name: "St. Louis, MO", coords: [38.6270, -90.1994] },
+      { name: "Portland, ME", coords: [43.6591, -70.2568] },
+      { name: "Chevy Chase, MD", coords: [38.9807, -77.1003] },
+      { name: "Washington, DC", coords: [38.9072, -77.0369] },
+      { name: "Las Vegas, NV", coords: [36.1699, -115.1398] },
+      { name: "Henderson, NV", coords: [36.0395, -114.9817] },
+      { name: "Los Angeles, CA", coords: [34.0522, -118.2437] },
+      { name: "Hixson, TN", coords: [35.1365, -85.2322] },
+      { name: "Tucson, AZ", coords: [32.2226, -110.9747] },
+      { name: "Riverside, CA", coords: [33.9806, -117.3755] },
+      { name: "Flowood, MS", coords: [32.3090, -90.1380] },
+      { name: "St. Petersburg, FL", coords: [27.7676, -82.6403] },
+      { name: "Myrtle Beach, SC", coords: [33.6891, -78.8867] },
+      { name: "Wilmington, NC", coords: [34.2257, -77.9447] },
+      { name: "Catonsville, MD", coords: [39.2721, -76.7319] },
+      { name: "Overland Park, KS", coords: [38.9822, -94.6708] },
+      { name: "Rockville, MD", coords: [39.0836, -77.1483] },
+      { name: "Annapolis, MD", coords: [38.9784, -76.4922] },
+      { name: "Indianapolis, IN", coords: [39.7684, -86.1581] },
+      { name: "Columbus, OH", coords: [39.9612, -82.9988] },
+      { name: "Zanesville, OH", coords: [39.9403, -82.0132] },
+      { name: "Anderson, IN", coords: [40.1053, -85.6803] },
+      { name: "Noblesville, IN", coords: [40.0456, -86.0086] },
+      { name: "Greenville, OH", coords: [40.1028, -84.6330] },
+      { name: "Logan, OH", coords: [39.5401, -82.4074] },
+      { name: "Maryland Heights, MO", coords: [38.7138, -90.4298] },
+      { name: "Tulsa, OK", coords: [36.1539, -95.9928] },
+      { name: "Oklahoma City, OK", coords: [35.4676, -97.5164] },
+      { name: "Pella, IA", coords: [41.4080, -92.9160] },
+      { name: "Savannah, GA", coords: [32.0762, -81.0884] },
+      { name: "Ventura, CA", coords: [34.2746, -119.2290] }
+    ];
+
+    cities.forEach(function (c) {
+      L.marker(c.coords).addTo(map).bindPopup(c.name);
+    });
+  </script>
+</body>
+</html>
